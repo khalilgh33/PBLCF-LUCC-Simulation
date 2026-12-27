@@ -9,20 +9,16 @@ import matplotlib.pyplot as plt
 # ============================================================
 # PATHS
 # ============================================================
-
-# CLUEE = E:\Khalil\PHD_doc\software\Python\Final\Class\DYNA_CLUE\CLUE_2020_INT.tif
-# ML    = E:\Khalil\PHD_doc\software\Python\Final\Variable\transition_2000_2010_rf\probability_maps\outputs\predicted_rasters\land_use_2020.tif
-
 # Baseline map (needed for FoM and change-based validation)
-base_path   = r"E:\Khalil\PHD_doc\software\Python\Final\Class\c2010.tif"
+base_path   = r"D:\Test Model\Final\Class\Merged_class\c2010.tif"
 
 # Observed future map
-actual_path = r"E:\Khalil\PHD_doc\software\Python\Final\Class\c2020.tif"
+actual_path = r"D:\Test Model\Final\Class\Merged_class\c2020.tif"
 
 # Simulated future map
-sim_path    = r"E:\Khalil\PHD_doc\software\Python\Final\Variable\transition_2000_2010_rf\probability_maps\outputs\predicted_rasters\land_use_2020.tif"
+sim_path    = r"D:\Test Model\Final\Variables\MERGED_CLASSES_outputs_2000_2010\probability_maps\outputs_ml\predicted_rasters\land_use_2020.tif"
 
-out_dir = r"E:\Khalil\PHD_doc\software\Python\Final\Variable\validation_rf_2020"
+out_dir = r"D:\Test Model\Final\Variables\validation_rf_2020_merged_ml"
 os.makedirs(out_dir, exist_ok=True)
 
 out_csv_metrics   = os.path.join(out_dir, "validation_report_rf.csv")
@@ -39,23 +35,18 @@ out_map_error_codes = os.path.join(out_dir, "spatial_error_codes_rf.tif")
 out_map_obs_change  = os.path.join(out_dir, "observed_change_rf.tif")
 out_map_sim_change  = os.path.join(out_dir, "simulated_change_rf.tif")
 
-classes = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], dtype=np.int16)
+classes = np.array([0, 1, 2, 3, 4, 5], dtype=np.int16)
 
 FORCE_NODATA = -9999
-FORCE_CRS = "EPSG:5514"   # set your true CRS
+FORCE_CRS = "EPSG:32633"  # c2010.tif CRS; c2020.tif has no CRS metadata
 
 land_use_class_names = {
     0: "Building area",
     1: "Grassland",
-    2: "Deciduous forest",
-    3: "Coniferous forest",
-    4: "Mixed forest",
-    5: "Transitional forest",
-    6: "Clearings",
-    7: "Dwarf pine",
-    8: "Peatland",
-    9: "Rocks, stone seas",
-    10: "Water bodies",
+    2: "Forest",
+    3: "Bareland",
+    4: "Dwarf pine",
+    5: "Waterbody",
 }
 
 # Spatial error code legend
