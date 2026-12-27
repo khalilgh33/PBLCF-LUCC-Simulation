@@ -277,6 +277,8 @@ The plugin calculates the demand from the maps every time, so editing `markov_de
 If you use PBLCF, please cite:
 
 Gholamnia et al. (2026). *Environmental Modelling & Software*. https://doi.org/10.1016/j.envsoft.2026.107032
+Gholamnia et al. (2026). *Environmental and Sustainability Indicators*. https://doi.org/10.1016/j.indic.2026.101470
+Gholamnia et al. (2026). *International Journal of Digital Earth*. https://doi.org/10.1080/17538947.2026.2781712
 
 If you use the sample data, please also cite:
 
