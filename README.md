@@ -22,7 +22,7 @@ You can use PBLCF in two ways. Both follow the same workflow:
 
 PBLCF has three main modelling components:
 
-1. **Demand estimation**: a Markov chain estimates how many pixels of each class are expected in the future.
+1. **Demand estimation**: a Markov chain estimates how many pixels of each class are expected in the future. To make a new scenario, change the transition matrix or the pixel counts manually (see [Scenarios](#-scenarios)).
 2. **Transition potential modelling**: Random Forest learns where each class is likely to appear, from historical changes and driving factors.
 3. **Spatial allocation**: the expected changes are placed on the map, using the predicted probabilities and neighborhood effects.
 
@@ -114,7 +114,7 @@ The main results are added to the QGIS map. Running a step again replaces its ea
 | **7 Validation** | Accuracy, disagreement, Figure of Merit and spatial error map | `05_validation/<method>` |
 | **Results** | Preview of all figures and files | – |
 
-**Scenarios:** edit the transition probabilities on the **Demand** tab to simulate alternative futures, e.g. less forest loss.
+To simulate alternative futures, see [Scenarios](#-scenarios).
 
 ---
 
@@ -239,6 +239,36 @@ The plugin and the scripts offer the same three methods:
 | **CA with speed and protection** | Uses class speed and protection rules set by the user. | Not necessarily |
 
 During calibration, the area is divided into blocks. One part is used to choose the settings and the other part to test them. **Report the test Figure of Merit**, because the calibration value is too optimistic.
+
+---
+
+## 🔮 Scenarios
+
+By default, the simulation continues the changes observed between map 1 and map 2. To make a new scenario, such as forest protection or urban growth, change the demand values manually.
+
+**In the QGIS plugin**
+
+1. Run the **Demand** tab.
+2. Tick **Use this edited table as scenario** and change the transition probabilities.
+3. Run the demand again, check the expected pixel counts, and then run the simulation.
+
+The plugin calculates the demand from the maps every time, so editing `markov_demand.xlsx` has no effect. Edit the table on the **Demand** tab instead. Use a new output folder for each scenario to keep all results.
+
+**In the Python scripts**
+
+1. Run script 01, then make a copy of the Excel file for your scenario.
+2. Change the values that your simulation method uses:
+
+| Method in script 04 | Sheet to edit | Values to change |
+|---|---|---|
+| Machine learning or probability maps (`USE_ITERATION = True`) | `transition_counts_2000_2010` | Pixels that change from one class (row) to another (column) |
+| CA with speed and protection (`USE_ITERATION = False`) | `class_counts_2000_2010_2050` | Column `expected_count_2050_(Markov)` |
+
+3. Enter the path of the copy as `excel_path` in script 04 and run it. Move or rename the earlier results first, because each run overwrites them.
+
+**Example:** to protect forest, reduce the values from Forest to the other classes and add the same amount to Forest → Forest.
+
+> ⚠️ Calibrate and validate the model with the original matrix. A scenario describes a possible future, so it should not be compared with the observed map. For the scenario run, switch the calibration off and enter the best settings of the original run: in the plugin, untick **Find the best settings with map 3**; in script 04, enter them in `DEFAULT_PARAMS` and set `MAX_ITER = 0`.
 
 ---
 
