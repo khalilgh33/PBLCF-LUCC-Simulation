@@ -276,9 +276,9 @@ The plugin calculates the demand from the maps every time, so editing `markov_de
 
 If you use PBLCF, please cite:
 
-Gholamnia et al. (2026). *Environmental Modelling & Software*. https://doi.org/10.1016/j.envsoft.2026.107032
-Gholamnia et al. (2026). *Environmental and Sustainability Indicators*. https://doi.org/10.1016/j.indic.2026.101470
-Gholamnia et al. (2026). *International Journal of Digital Earth*. https://doi.org/10.1080/17538947.2026.2781712
+* Gholamnia et al. (2026). Comparative evaluation of DYNA-CLUE and a python-based machine learning framework for long-term land-use and land-cover simulation. *Environmental Modelling & Software*. https://doi.org/10.1016/j.envsoft.2026.107032
+* Gholamnia et al. (2026). Multi-scenario machine learning–driven LUCC simulation and InVEST-based carbon sequestration assessment: A case study of metropolitan Prague, Czech Republic. *Environmental and Sustainability Indicators*. https://doi.org/10.1016/j.indic.2026.101470
+* Gholamnia et al. (2026). Integrating big Earth data and explainable machine learning to evaluate sustainable urban and regional land futures to 2050. *International Journal of Digital Earth*. https://doi.org/10.1080/17538947.2026.2781712
 
 If you use the sample data, please also cite:
 
