@@ -10,7 +10,7 @@ You can use PBLCF in two ways. Both follow the same workflow:
 |---|---|---|
 | **Best for** | Working with windows and buttons, no coding | Editing the code and controlling every step |
 | **Get it** | [`pblcf.zip`](pblcf.zip) | Scripts `00` to `06` in this repository |
-| **Instructions** | [QGIS Plugin](#-qgis-plugin) You can also find the plugin in the Plugins section of QGIS and install it. | [Python Scripts](#-python-scripts) |
+| **Instructions** | [QGIS Plugin](#-qgis-plugin)  | [Python Scripts](#-python-scripts) |
 
 📄 **User guide:** [step-by-step PDF](PBLCF_User_Guide.pdf) for the scripts and the plugin
 
