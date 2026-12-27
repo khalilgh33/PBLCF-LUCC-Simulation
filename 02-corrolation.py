@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 # ==========================
 # PATH
 # ==========================
-folder = r"E:\Khalil\PHD_doc\software\Python\Final\Variables\Equal"
+folder = r"D:\Test Model\Final\Variables"
 
 # ==========================
 # RENAME MAP
