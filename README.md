@@ -24,7 +24,8 @@ The plugin needs `scikit-learn`. If it is missing, close QGIS, open the *OSGeo4W
 
 Maps 1 and 2 train the model, the simulation starts from map 2, and map 3 is used for calibration and validation.
 An earlier map (e.g. 1990) is optional. All rasters are fitted to the grid of map 2 automatically.
-
+## Data sample:
+https://doi.org/10.5281/zenodo.25689168
 ## Steps
 
 | Tab | Result folder |
