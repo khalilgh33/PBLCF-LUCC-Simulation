@@ -8,7 +8,7 @@ import rasterio
 # ============================================================
 c2000_path = r"D:\Test Model\Final\Class\Merged_class\c2000.tif"
 c2010_path = r"D:\Test Model\Final\Class\Merged_class\c2010.tif"
-out_excel  = r"D:\Test Model\Final\change_2000_2010_and_2050.xlsx"
+out_dir    = r"D:\Test Model\Final\change_2000_2010_and_2050"   # folder for the CSV tables
 
 # Markov settings
 step_years = 10
@@ -18,7 +18,7 @@ n_steps = (target_year - base_year) // step_years
 if (target_year - base_year) % step_years != 0:
     raise ValueError("target_year-base_year must be divisible by step_years (e.g., 2010->2050 with step 10).")
 
-# Class names of Class\Merged_class (0..5), used for the named transition matrix sheets
+# Class names of Class\Merged_class (0..5), used for the named transition matrix tables
 CLASS_NAMES = {
     0: "Building area",
     1: "Grassland",
@@ -179,18 +179,23 @@ df_named_ratio  = pd.DataFrame(P_10yr, index=names, columns=names).round(2)
 df_named_area   = df_named_counts * pixel_area
 
 # ============================================================
-# Save Excel
+# Save CSV (one file per table)
 # ============================================================
-os.makedirs(os.path.dirname(out_excel), exist_ok=True)
+os.makedirs(out_dir, exist_ok=True)
 
-with pd.ExcelWriter(out_excel, engine="openpyxl") as writer:
-    df_summary.to_excel(writer, sheet_name="summary", index=False)
-    df_counts.to_excel(writer, sheet_name="class_counts_2000_2010_2050", index=False)
-    df_trans_counts.to_excel(writer, sheet_name="transition_counts_2000_2010")
-    df_P10.to_excel(writer, sheet_name="P_10yr_from_2000_2010")
-    df_P40.to_excel(writer, sheet_name="P_40yr_2010_to_2050")
-    df_named_counts.to_excel(writer, sheet_name="matrix_counts_named")
-    df_named_ratio.to_excel(writer, sheet_name="matrix_ratio_named")
-    df_named_area.to_excel(writer, sheet_name="matrix_area_m2")
+def save_csv(df, name, index=True):
+    path = os.path.join(out_dir, name + ".csv")
+    df.to_csv(path, index=index, encoding="utf-8-sig")   # utf-8-sig: class names with accents open correctly
+    print("  ", path)
 
-print("DONE. Saved Excel:", out_excel)
+print("Saved CSV files:")
+save_csv(df_summary, "summary", index=False)
+save_csv(df_counts, "class_counts_2000_2010_2050", index=False)      # read by the allocation script
+save_csv(df_trans_counts, "transition_counts_2000_2010")             # read by the allocation script
+save_csv(df_P10, "P_10yr_from_2000_2010")
+save_csv(df_P40, "P_40yr_2010_to_2050")
+save_csv(df_named_counts, "matrix_counts_named")
+save_csv(df_named_ratio, "matrix_ratio_named")
+save_csv(df_named_area, "matrix_area_m2")
+
+print("DONE. Results folder:", out_dir)
