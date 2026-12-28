@@ -6,7 +6,7 @@ import rasterio
 # ============================================================
 # PATHS (EDIT)
 # ============================================================
-c2000_path = r"D:\Test Model\Final\Class\Merged_class\c12000.tif"
+c2000_path = r"D:\Test Model\Final\Class\Merged_class\c2000.tif"
 c2010_path = r"D:\Test Model\Final\Class\Merged_class\c2010.tif"
 out_excel  = r"D:\Test Model\Final\change_2000_2010_and_2050.xlsx"
 
