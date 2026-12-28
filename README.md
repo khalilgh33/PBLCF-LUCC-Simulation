@@ -106,11 +106,11 @@ The main results are added to the QGIS map. Running a step again replaces its ea
 | Tab | What it does | Result folder |
 |---|---|---|
 | **1 Inputs** | Selects the data; can save the aligned rasters | `00_aligned` |
-| **2 Classes** | Class names, colors, model type, speed and protection | – |
-| **3 Demand** | Transition matrix, Markov demand and editable scenario table | `01_demand` |
-| **4 Correlation** | Pearson correlation of the driving factors | `02_correlation` |
-| **5 Transition potential** | RF probability maps, accuracy, ROC curves with AUC, driver importance | `03_transition_potential` |
-| **6 Simulation** | Calibration and yearly LULC maps, pictures and GIF animation | `04_simulation/<method>` |
+| **2 Classes** | Class names, colors and model type | – |
+| **3 Demand** | Markov demand, with two editable scenario tables: transition probabilities and number of pixels per year | `01_demand` |
+| **4 Correlation** | Pearson correlation of the driving factors, shown as a table | `02_correlation` |
+| **5 Transition potential** | RF models for gain and loss of every class, or presence when a class has too little gain: probability maps, accuracy, ROC curves with AUC, driver importance | `03_transition_potential` |
+| **6 Simulation** | Speed and protection of each class, calibration, yearly LULC maps, pictures and GIF animation | `04_simulation/<method>` |
 | **7 Validation** | Accuracy, disagreement, Figure of Merit and spatial error map | `05_validation/<method>` |
 | **Results** | Preview of all figures and files | – |
 
@@ -249,7 +249,9 @@ By default, the simulation continues the changes observed between map 1 and map 
 **In the QGIS plugin**
 
 1. Run the **Demand** tab.
-2. Tick **Use this edited table as scenario** and change the transition probabilities.
+2. Choose one of the two tables:
+   * **Transition probabilities:** tick **Use this edited table as scenario** and change the probabilities.
+   * **Number of pixels per year:** tick **Use the edited pixel numbers as scenario** and type a new number, or a change such as `+500` or `-500`. Edited numbers are kept exactly. The years before and after follow smoothly, and the other classes share the rest, because the total area cannot change.
 3. Run the demand again, check the expected pixel counts, and then run the simulation.
 
 The plugin calculates the demand from the maps every time, so editing `markov_demand.xlsx` has no effect. Edit the table on the **Demand** tab instead. Use a new output folder for each scenario to keep all results.
@@ -267,6 +269,8 @@ The plugin calculates the demand from the maps every time, so editing `markov_de
 3. Enter the path of the copy as `excel_path` in script 04 and run it. Move or rename the earlier results first, because each run overwrites them.
 
 **Example:** to protect forest, reduce the values from Forest to the other classes and add the same amount to Forest → Forest.
+
+The two calibrated methods reach the edited pixel numbers exactly. **CA with speed and protection** only moves towards them. Calibration does not use the edited pixel numbers.
 
 > ⚠️ Calibrate and validate the model with the original matrix. A scenario describes a possible future, so it should not be compared with the observed map. For the scenario run, switch the calibration off and enter the best settings of the original run: in the plugin, untick **Find the best settings with map 3**; in script 04, enter them in `DEFAULT_PARAMS` and set `MAX_ITER = 0`.
 
