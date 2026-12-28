@@ -16,6 +16,12 @@ You can use PBLCF in two ways. Both follow the same workflow:
 
 📦 **Sample data:** https://doi.org/10.5281/zenodo.25689168
 
+## 🎥 Video Tutorial
+
+For more information and a step-by-step demonstration,
+please watch the following video:
+
+[![YouTube](https://img.shields.io/badge/YouTube-Watch%20Tutorial-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/6nzDQ-GJni4)
 ---
 
 ## 🔍 Overview
@@ -295,7 +301,5 @@ Gholamnia, K. (2026). *PBLCF Sample Dataset* (Version 1.0.0) [Data set]. Zenodo.
 Please report problems and ideas on the [Issues page](https://github.com/khalilgh33/PBLCF-LUCC-Simulation/issues).
 
 The QGIS plugin is released under the GNU General Public License v2 (see `LICENSE` inside `pblcf.zip`).
-
-Please watch video for more information: https://youtu.be/6nzDQ-GJni4?si=gXqeq0aYpFRJMfKK
 
 
