@@ -295,3 +295,7 @@ Gholamnia, K. (2026). *PBLCF Sample Dataset* (Version 1.0.0) [Data set]. Zenodo.
 Please report problems and ideas on the [Issues page](https://github.com/khalilgh33/PBLCF-LUCC-Simulation/issues).
 
 The QGIS plugin is released under the GNU General Public License v2 (see `LICENSE` inside `pblcf.zip`).
+
+Please watch video for more information: https://youtu.be/6nzDQ-GJni4?si=gXqeq0aYpFRJMfKK
+
+
